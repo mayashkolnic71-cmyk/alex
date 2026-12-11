@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>איזון והרמוניה | טיפול רגשי הוליסטי ואימון אישי</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ======================================================================
+       Edit Mode Sticky Ribbon (Visible when Edit Mode is toggled ON)
+       ====================================================================== -->
+  <div class="edit-banner" id="editBanner" role="region" aria-label="Edit Mode Controls">
+    <div class="container edit-banner-inner">
+      <div class="edit-banner-info">
+        <span class="edit-pulse-badge">
+          <span class="edit-pulse-dot"></span>
+          <span data-i18n="editBannerTitle">מצב עריכה פעיל</span>
+        </span>
+        <span class="edit-banner-hint" data-i18n="editBannerHint">לחצו על כל טקסט באתר לעריכה ישירה, החליפו תמונות או הוסיפו תמונות, סרטונים ומלל.</span>
+      </div>
+      <div class="edit-banner-actions">
+        <button type="button" class="edit-tool-btn accent" onclick="openMediaModal()" data-i18n="btnAddMedia">+ הוסף תמונה / סרטון / מלל</button>
+        <button type="button" class="edit-tool-btn" onclick="openLocationModal()" data-i18n="btnEditLocation">ערוך מיקום ומפה</button>
+        <button type="button" class="edit-tool-btn" onclick="exportSiteBackup()" data-i18n="btnExportBackup">ייצוא גיבוי</button>
+        <button type="button" class="edit-tool-btn" onclick="triggerImportBackup()" data-i18n="btnImportBackup">ייבוא גיבוי</button>
+        <button type="button" class="edit-tool-btn danger" onclick="resetSiteToDefaults()" data-i18n="btnResetSite">איפוס לברירת מחדל</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Header & Navigation
+       ====================================================================== -->
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand-wrap">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22c4-4 7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 3 8 7 12Z"/>
+            <path d="M12 10v12"/>
+            <path d="M12 14c-2-1.5-4-2-5-2"/>
+            <path d="M12 12c2-1.5 4-2 5-2"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="logo" data-i18n="brand" data-editable="brand">איזון והרמוניה</span>
+          <span class="logo-sub" data-i18n="brandSub" data-editable="brandSub">טיפול רגשי הוליסטי ואימון אישי</span>
+        </div>
+      </a>
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services" data-i18n="navServices">שירותים</a></li>
+        <li><a href="#about" data-i18n="navAbout">על הגישה</a></li>
+        <li><a href="#media" data-i18n="navMedia">תמונות, סרטונים ותוכן</a></li>
+        <li><a href="#reviews" data-i18n="navReviews">משוב מטופלים</a></li>
+        <li><a href="#location" data-i18n="navLocation">מיקום ודרכי הגעה</a></li>
+        <li><a href="#health-disclaimer" data-i18n="navDisclaimer">הצהרת בריאות</a></li>
+        <li><a href="#contact" data-i18n="navContact">תיאום פגישה</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <button type="button" class="edit-toggle-btn" id="editToggleBtn" onclick="toggleEditMode()">
+          <span aria-hidden="true">✏️</span>
+          <span id="editToggleLabel" data-i18n="editModeBtn">מצב עריכה</span>
+        </button>
+
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-lang="he" onclick="setLanguage('he')">HE</button>
+          <button type="button" class="lang-btn" data-lang="ru" onclick="setLanguage('ru')">RU</button>
+          <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       Hero Section
+       ====================================================================== -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge" data-i18n="heroBadge" data-editable="heroBadge">קליניקה פרטית ואונליין • ליווי רגשי וגוף-נפש</div>
+        <h1 data-i18n="heroTitle" data-editable="heroTitle">טיפול רגשי הוליסטי ואימון אישי</h1>
+        <p class="hero-subtitle" data-i18n="heroSubtitle" data-editable="heroSubtitle">ליווי קשוב להשבת האיזון הפנימי, הפחתת מתחים ומימוש הפוטנציאל האישי — במרחב בטוח ומכיל בקליניקה ובאונליין.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary" data-i18n="heroBtn">לתיאום פגישת היכרות</a>
+          <button type="button" class="btn-secondary" onclick="openFeedbackModal()">
+            <span style="color: var(--star-gold);">★</span>
+            <span data-i18n="heroReviewBtn">השארת משוב מטופלים</span>
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong id="heroAvgRating">4.8 ★</strong>
+            <span data-i18n="heroStat1Label">דירוג מטופלים ממוצע</span>
+          </div>
+          <div class="stat-item">
+            <strong data-i18n="heroStat2Num" data-editable="heroStat2Num">60 דק'</strong>
+            <span data-i18n="heroStat2Label">מפגש אישי ממוקד</span>
+          </div>
+          <div class="stat-item">
+            <strong data-i18n="heroStat3Num" data-editable="heroStat3Num">קליניקה / אונליין</strong>
+            <span data-i18n="heroStat3Label">גמישות מלאה במפגשים</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-media-frame">
+        <img id="heroImageEl" src="assets/hero-clinic.jpg" alt="קליניקת טיפול רגשי הוליסטי" />
+        <button type="button" class="photo-replace-btn edit-only" onclick="triggerPhotoSwap('hero')">
+          <span>📷</span>
+          <span data-i18n="changePhotoBtn">החלף תמונה</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Services Section
+       ====================================================================== -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="servicesTitle" data-editable="servicesTitle">תחומי הטיפול והליווי</h2>
+        <p class="section-subtitle" data-i18n="servicesSubtitle" data-editable="servicesSubtitle">גישה אינטגרטיבית המותאמת אישית, המשלבת עבודה רגשית, גופנית ותודעתית.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+          </div>
+          <h3 data-i18n="s1Title" data-editable="s1Title">איזון רגשי והפגת מתחים</h3>
+          <p data-i18n="s1Desc" data-editable="s1Desc">התמודדות עם חרדה, שחיקה רגשית ושינויים משמעותיים בחיים במרחב בטוח, שקט ומכיל.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+            </svg>
+          </div>
+          <h3 data-i18n="s2Title" data-editable="s2Title">אימון הוליסטי (קואצ'ינג)</h3>
+          <p data-i18n="s2Desc" data-editable="s2Desc">חיבור למשאבים פנימיים, הצבת מטרות מדויקות וליווי מעשי בתהליכי צמיחה אישית ומקצועית.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22c4-4 7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 3 8 7 12Z"/>
+              <circle cx="12" cy="10" r="2.5"/>
+            </svg>
+          </div>
+          <h3 data-i18n="s3Title" data-editable="s3Title">כלים גופניים ונשימה</h3>
+          <p data-i18n="s3Desc" data-editable="s3Desc">טכניקות נשימה מודעת והרפיה לשחרור מתחים גופניים וחיזוק החיבור הטבעי בין גוף לנפש.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       About Section
+       ====================================================================== -->
+  <section id="about" class="warm-bg">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-media">
+          <img id="aboutImageEl" src="assets/about-space.jpg" alt="הגישה ההוליסטית — גוף ונפש" />
+          <button type="button" class="photo-replace-btn edit-only" onclick="triggerPhotoSwap('about')">
+            <span>📷</span>
+            <span data-i18n="changePhotoBtn">החלף תמונה</span>
+          </button>
+        </div>
+
+        <div class="about-content">
+          <span class="about-tag" data-i18n="aboutTag" data-editable="aboutTag">הגישה הטיפולית</span>
+          <h2 data-i18n="aboutTitle" data-editable="aboutTitle">על הגישה ההוליסטית</h2>
+          <p data-i18n="aboutText" data-editable="aboutText">האדם הוא מערכת שלמה שבה מחשבות, רגשות ותחושות פיזיות שלובים זה בזה. במפגשים אנו ניגשים לשורש הקושי מתוך הקשבה עמוקה, מפתחים כלים פרקטיים לוויסות עצמי ומחזירים תחושת יציבות, בהירות ושקט פנימי.</p>
+          <ul class="about-highlights">
+            <li>
+              <span class="check-pill">✓</span>
+              <span data-i18n="aboutHighlight1" data-editable="aboutHighlight1">מרחב דיסקרטי, שקט ומכיל ללא שיפוטיות</span>
+            </li>
+            <li>
+              <span class="check-pill">✓</span>
+              <span data-i18n="aboutHighlight2" data-editable="aboutHighlight2">שילוב שיחה טיפולית, אימון ותרגול גופני-נשימתי</span>
+            </li>
+            <li>
+              <span class="check-pill">✓</span>
+              <span data-i18n="aboutHighlight3" data-editable="aboutHighlight3">התאמת התהליך לקצב האישי של כל מטופל/ת</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       User-Editable Media Gallery & Content Studio (Images, Videos, Text)
+       ====================================================================== -->
+  <section id="media" class="alt-bg">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="mediaTitle" data-editable="mediaTitle">גלריה, סרטונים ותוכן מקצועי</h2>
+        <p class="section-subtitle" data-i18n="mediaSubtitle" data-editable="mediaSubtitle">תמונות מהקליניקה, סרטוני הדרכה, תרגילי נשימה ותכנים כתובים — ניתן להוסיף ולערוך בחופשיות.</p>
+      </div>
+
+      <div class="media-toolbar">
+        <div class="filter-pills" id="mediaFilterPills">
+          <button type="button" class="filter-pill active" data-filter="all" onclick="setMediaFilter('all')" data-i18n="filterAll">הכל</button>
+          <button type="button" class="filter-pill" data-filter="image" onclick="setMediaFilter('image')" data-i18n="filterImage">תמונות</button>
+          <button type="button" class="filter-pill" data-filter="video" onclick="setMediaFilter('video')" data-i18n="filterVideo">סרטונים</button>
+          <button type="button" class="filter-pill" data-filter="text" onclick="setMediaFilter('text')" data-i18n="filterText">מלל ומאמרים</button>
+        </div>
+
+        <button type="button" class="btn-primary" onclick="openMediaModal()" data-i18n="mediaAddCta">+ הוספת תמונה, סרטון או מלל</button>
+      </div>
+
+      <div class="media-grid" id="mediaGrid">
+        <!-- Rendered dynamically by js/app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Patient Reviews Section (Google-Style Linear Star Ratings + Text)
+       ====================================================================== -->
+  <section id="reviews" class="warm-bg">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="reviewsTitle" data-editable="reviewsTitle">משוב ודירוג מטופלים</h2>
+        <p class="section-subtitle" data-i18n="reviewsSubtitle" data-editable="reviewsSubtitle">חוות דעת אמיתיות של מטופלים — מדורגות ליניארית בכוכבים כמו בגוגל ובמלל חופשי.</p>
+      </div>
+
+      <!-- Google-style Aggregate & Linear Bars Summary -->
+      <div class="reviews-overview-card">
+        <div class="google-score-col">
+          <div class="google-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+            <span data-i18n="reviewsSummaryBadge">דירוג מאומת • בסגנון Google</span>
+          </div>
+          <div class="score-big" id="avgScoreValue">4.8</div>
+          <div class="stars-display" id="avgStarsDisplay" aria-label="Average rating">★★★★★</div>
+          <div class="reviews-count-text" id="totalReviewsCount">5 חוות דעת</div>
+        </div>
+
+        <!-- Linear Star Breakdown Bars 5 -> 1 -->
+        <div class="linear-bars-col" id="linearBarsContainer" aria-label="Linear star rating distribution">
+          <!-- Rendered dynamically by js/app.js -->
+        </div>
+
+        <div class="reviews-cta-col">
+          <button type="button" class="btn-primary" onclick="openFeedbackModal()" data-i18n="reviewsWriteBtn">★ כתיבת משוב ודירוג</button>
+        </div>
+      </div>
+
+      <!-- Filter & Sort Controls -->
+      <div class="reviews-controls">
+        <div class="filter-pills" id="reviewStarFilterPills">
+          <button type="button" class="filter-pill active" data-star="all" onclick="setReviewStarFilter('all')" data-i18n="reviewsFilterAll">כל הדירוגים</button>
+          <button type="button" class="filter-pill" data-star="5" onclick="setReviewStarFilter(5)">5 ★</button>
+          <button type="button" class="filter-pill" data-star="4" onclick="setReviewStarFilter(4)">4 ★</button>
+          <button type="button" class="filter-pill" data-star="3" onclick="setReviewStarFilter(3)">3 ★</button>
+          <button type="button" class="filter-pill" data-star="2" onclick="setReviewStarFilter(2)">2 ★</button>
+          <button type="button" class="filter-pill" data-star="1" onclick="setReviewStarFilter(1)">1 ★</button>
+        </div>
+
+        <select id="reviewsSortSelect" class="reviews-sort-select" onchange="renderReviews()">
+          <option value="newest" data-i18n="reviewsSortNewest">הכי חדש</option>
+          <option value="highest" data-i18n="reviewsSortHighest">דירוג גבוה</option>
+          <option value="lowest" data-i18n="reviewsSortLowest">דירוג נמוך</option>
+        </select>
+      </div>
+
+      <div class="reviews-grid" id="reviewsGrid">
+        <!-- Rendered dynamically by js/app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Location & Directions Section (מיקום ודרכי הגעה)
+       ====================================================================== -->
+  <section id="location" class="alt-bg">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="locationTitle" data-editable="locationTitle">מיקום הקליניקה ודרכי הגעה</h2>
+        <p class="section-subtitle" data-i18n="locationSubtitle" data-editable="locationSubtitle">הקליניקה ממוקמת במקום שקט ונגיש במרכז, עם חניה נוחה ותחבורה ציבורית קרובה — בנוסף לאפשרות למפגשי אונליין.</p>
+      </div>
+
+      <div class="location-top-grid">
+        <!-- Live Embedded Google Map -->
+        <div class="map-card">
+          <iframe
+            id="clinicMapIframe"
+            title="מפת מיקום הקליניקה"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Rothschild+Blvd+45,+Tel+Aviv-Yafo,+Israel&t=&z=15&ie=UTF8&iwloc=&output=embed">
+          </iframe>
+        </div>
+
+        <!-- Clinic Info & Navigation Apps -->
+        <div class="location-info-card">
+          <div class="loc-details-list">
+            <div class="loc-detail-row">
+              <div class="loc-icon" aria-hidden="true">📍</div>
+              <div>
+                <span class="loc-detail-label" data-i18n="locAddressLabel">כתובת הקליניקה</span>
+                <span class="loc-detail-value" id="locAddressText">שדרות רוטשילד 45, תל אביב-יפו</span>
+              </div>
+            </div>
+
+            <div class="loc-detail-row">
+              <div class="loc-icon" aria-hidden="true">🕒</div>
+              <div>
+                <span class="loc-detail-label" data-i18n="locHoursLabel">שעות פעילות</span>
+                <span class="loc-detail-value" id="locHoursText">א'–ה': 09:00–20:00 | ו': 09:00–13:30</span>
+              </div>
+            </div>
+
+            <div class="loc-detail-row">
+              <div class="loc-icon" aria-hidden="true">📞</div>
+              <div>
+                <span class="loc-detail-label" data-i18n="locPhoneLabel">טלפון / וואטסאפ</span>
+                <a id="locPhoneLink" href="tel:0501234567" class="loc-detail-value" style="text-decoration:none; color:var(--primary-dark);">050-123-4567</a>
+              </div>
+            </div>
+
+            <div class="loc-detail-row">
+              <div class="loc-icon" aria-hidden="true">✉️</div>
+              <div>
+                <span class="loc-detail-label" data-i18n="locEmailLabel">דוא"ל</span>
+                <a id="locEmailLink" href="mailto:clinic@balance-harmony.co.il" class="loc-detail-value" style="text-decoration:none; color:var(--primary-dark);">clinic@balance-harmony.co.il</a>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="nav-apps-grid" style="margin-bottom: 12px;">
+              <a id="wazeLink" class="nav-app-btn waze" href="#" target="_blank" rel="noopener">
+                <span style="font-size:1.3rem;">🧭</span>
+                <span data-i18n="locNavWaze">ניווט ב-Waze</span>
+              </a>
+              <a id="gmapsLink" class="nav-app-btn gmaps" href="#" target="_blank" rel="noopener">
+                <span style="font-size:1.3rem;">🗺️</span>
+                <span data-i18n="locNavMaps">Google Maps</span>
+              </a>
+              <a id="moovitLink" class="nav-app-btn moovit" href="#" target="_blank" rel="noopener">
+                <span style="font-size:1.3rem;">🚌</span>
+                <span data-i18n="locNavMoovit">Moovit תחב"צ</span>
+              </a>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-outline" style="flex:1;" onclick="copyClinicAddress()" data-i18n="locCopyBtn">העתקת כתובת</button>
+              <button type="button" class="btn-secondary edit-only" onclick="openLocationModal()" data-i18n="btnEditLocation">ערוך מיקום ומפה</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Detailed Directions Cards -->
+      <div class="directions-cards-grid">
+        <article class="direction-card">
+          <div class="direction-card-head">
+            <div class="direction-emoji" aria-hidden="true">🚗</div>
+            <h3 data-i18n="locCardCarTitle">הגעה ברכב וחניה</h3>
+          </div>
+          <p id="locCarDirections"></p>
+        </article>
+
+        <article class="direction-card">
+          <div class="direction-card-head">
+            <div class="direction-emoji" aria-hidden="true">🚆</div>
+            <h3 data-i18n="locCardTransitTitle">תחבורה ציבורית</h3>
+          </div>
+          <p id="locTransitDirections"></p>
+        </article>
+
+        <article class="direction-card">
+          <div class="direction-card-head">
+            <div class="direction-emoji" aria-hidden="true">♿</div>
+            <h3 data-i18n="locCardAccessTitle">נגישות והכוונה בכניסה</h3>
+          </div>
+          <p id="locAccessDirections"></p>
+        </article>
+
+        <article class="direction-card">
+          <div class="direction-card-head">
+            <div class="direction-emoji" aria-hidden="true">💻</div>
+            <h3 data-i18n="locCardOnlineTitle">מפגשי אונליין מהבית</h3>
+          </div>
+          <p id="locOnlineDirections"></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Booking / Contact Form Section
+       ====================================================================== -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="contactTitle" data-editable="contactTitle">תיאום פגישה ויצירת קשר</h2>
+        <p class="section-subtitle" data-i18n="contactSubtitle" data-editable="contactSubtitle">השאירו פרטים ונחזור אליכם בהקדם לתיאום מועד נוח בקליניקה או באונליין.</p>
+      </div>
+
+      <form class="contact-form" id="bookingForm" onsubmit="handleFormSubmit(event)">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="name" data-i18n="labelName">שם מלא</label>
+            <input type="text" id="name" required />
+          </div>
+          <div class="form-group">
+            <label for="phone" data-i18n="labelPhone">טלפון / וואטסאפ</label>
+            <input type="tel" id="phone" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="format" data-i18n="labelFormat">אופן המפגש</label>
+          <select id="format">
+            <option value="inperson" data-i18n="optInPerson">מפגש פרונטלי בקליניקה</option>
+            <option value="online" data-i18n="optOnline">אונליין (Zoom / WhatsApp)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="notes" data-i18n="labelNotes">נושא הפנייה (אופציונלי)</label>
+          <textarea id="notes" rows="3"></textarea>
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="healthConsent" required />
+          <label for="healthConsent" data-i18n="consentLabel">
+            הצהרת בריאות: אני מצהיר/ה ומאשר/ת כי ידוע לי שהמפגשים והשירותים הניתנים הינם בעלי אופי תומך ואימוני בלבד, אינם מהווים טיפול רפואי, פסיכולוגי קליני או פסיכיאטרי, ואינם מחליפים ייעוץ או אבחון רפואי. אני מתחייב/ת לעדכן את המטפל בכל מצב רפואי או נפשי קיים ובנטילת תרופות.
+          </label>
+        </div>
+
+        <div class="form-actions-stack">
+          <button type="submit" class="btn-primary" style="width: 100%;" data-i18n="submitBtn">שליחת פנייה לתיאום</button>
+          <a id="whatsappDirectBtn" href="#" target="_blank" rel="noopener" class="btn-whatsapp">
+            <span>💬</span>
+            <span data-i18n="whatsappQuickBtn">או שליחה ישירה בוואטסאפ</span>
+          </a>
+        </div>
+
+        <div class="form-status" id="formStatus" data-i18n="formSuccess">תודה! פנייתך והצהרת הבריאות נקלטו בהצלחה. ניצור איתך קשר בהקדם.</div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Dedicated Health Disclaimer Section
+       ====================================================================== -->
+  <section id="health-disclaimer" class="disclaimer-section">
+    <div class="container">
+      <div class="disclaimer-box">
+        <h2 data-i18n="disclaimerTitle" data-editable="disclaimerTitle">הצהרת בריאות והבהרה רפואית</h2>
+        <ul class="disclaimer-list">
+          <li data-i18n="disc1" data-editable="disc1">אינו שירות רפואי: טיפול רגשי הוליסטי ואימון אישי נועדו לקידום רווחה נפשית, מודעות והפחתת מתחים, ואינם מהווים טיפול רפואי, פסיכולוגי קליני או פסיכיאטרי.</li>
+          <li data-i18n="disc2" data-editable="disc2">ללא אבחון או מרשמים: המטפל אינו מאבחן מחלות, אינו רושם תרופות ואינו ממליץ על הפסקת טיפול רפואי קיים.</li>
+          <li data-i18n="disc3" data-editable="disc3">היוועצות ברופא: במקרה של מחלה כרונית, מצב נפשי מורכב, הריון או נטילת תרופות, יש להיוועץ ברופא המטפל טרם תחילת התהליך ולעדכן את המטפל מראש.</li>
+          <li data-i18n="disc4" data-editable="disc4">מצבי חירום: השירות אינו מיועד למענה במצבי חירום רפואיים או נפשיים. במקרה חירום יש לפנות למוקדי החירום הרפואיים.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Footer
+       ====================================================================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-disclaimer" data-i18n="footerDisclaimer">
+        הצהרת בריאות: התכנים באתר והמפגשים הינם למטרות תמיכה, העצמה ואימון בלבד, ואינם מהווים תחליף לייעוץ, אבחון או טיפול רפואי או פסיכיאטרי מקצועי.
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="brand">איזון והרמוניה</span>
+        <span data-i18n="rights">© 2026 איזון והרמוניה — כל הזכויות שמורות.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MODAL 1: Patient Feedback Window (חלון משוב מדורג ליניארית בכוכבים + מלל)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitleEl">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3 id="feedbackModalTitleEl" data-i18n="feedbackModalTitle">חלון משוב מטופלים</h3>
+        <button type="button" class="modal-close" onclick="closeModal('feedbackModal')" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--muted); margin-bottom:18px; font-size:0.95rem;" data-i18n="feedbackModalSubtitle">המשוב שלכם עוזר למטופלים אחרים ולי לשפר את השירות. דרגו ליניארית מ-1 עד 5 כוכבים ושתפו במלל.</p>
+
+        <form id="feedbackForm" onsubmit="submitPatientReview(event)">
+          <!-- Linear Star Rating Picker (Stars + Synchronized 1-5 Linear Slider) -->
+          <div class="form-group">
+            <label data-i18n="feedbackRatingLabel">דירוג כללי בכוכבים (סולם ליניארי 1–5)</label>
+            <div class="linear-star-picker">
+              <div style="font-size:0.84rem; color:var(--muted);" data-i18n="feedbackLinearHint">גררו את הסרגל או לחצו על הכוכבים:</div>
+              <div class="star-buttons-row" id="modalStarButtons" role="radiogroup" aria-label="Star Rating 1 to 5">
+                <button type="button" class="star-pick-btn active" data-val="1" onclick="setReviewStars(1)" aria-label="1 star">★</button>
+                <button type="button" class="star-pick-btn active" data-val="2" onclick="setReviewStars(2)" aria-label="2 stars">★</button>
+                <button type="button" class="star-pick-btn active" data-val="3" onclick="setReviewStars(3)" aria-label="3 stars">★</button>
+                <button type="button" class="star-pick-btn active" data-val="4" onclick="setReviewStars(4)" aria-label="4 stars">★</button>
+                <button type="button" class="star-pick-btn active" data-val="5" onclick="setReviewStars(5)" aria-label="5 stars">★</button>
+              </div>
+              <div class="linear-slider-wrap">
+                <input type="range" id="linearStarSlider" min="1" max="5" step="1" value="5" oninput="setReviewStars(Number(this.value))" />
+                <div class="linear-scale-ticks">
+                  <span>1★</span>
+                  <span>2★</span>
+                  <span>3★</span>
+                  <span>4★</span>
+                  <span>5★</span>
+                </div>
+              </div>
+              <div class="star-rating-caption" id="starRatingCaption">5 כוכבים — מצוין! חוויה משמעותית</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="revName" data-i18n="feedbackNameLabel">שם המטופל/ת</label>
+            <input type="text" id="revName" data-i18n-placeholder="feedbackNamePlaceholder" placeholder="השם שלכם (או ראשי תיבות)" />
+            <label style="display:flex; align-items:center; gap:8px; margin-top:8px; font-weight:500; font-size:0.88rem; cursor:pointer;">
+              <input type="checkbox" id="revAnon" onchange="toggleAnonName()" style="width:auto;" />
+              <span data-i18n="feedbackAnonLabel">פרסום בעילום שם (מטופל/ת אנונימי/ת)</span>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label for="revTopic" data-i18n="feedbackTopicLabel">תחום הטיפול / המפגש</label>
+            <select id="revTopic">
+              <option value="1" data-i18n="feedbackTopic1">איזון רגשי והפגת מתחים</option>
+              <option value="2" data-i18n="feedbackTopic2">אימון הוליסטי (קואצ'ינג)</option>
+              <option value="3" data-i18n="feedbackTopic3">כלים גופניים ונשימה</option>
+              <option value="4" data-i18n="feedbackTopic4">מפגש אונליין</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="revText" data-i18n="feedbackTextLabel">משוב במלל</label>
+            <textarea id="revText" rows="4" required data-i18n-placeholder="feedbackTextPlaceholder" placeholder="ספרו בכמה מילים על החוויה שלכם מהמפגש, התחושה והכלים שקיבלתם..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width:100%;" data-i18n="feedbackSubmitBtn">פרסום המשוב</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: Media & Content Studio (Add / Edit Image, Video, Text)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="mediaModal" role="dialog" aria-modal="true" aria-labelledby="mediaModalTitleEl">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3 id="mediaModalTitleEl" data-i18n="mediaModalAddTitle">הוספת תוכן חדש (תמונה / סרטון / מלל)</h3>
+        <button type="button" class="modal-close" onclick="closeModal('mediaModal')" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="mediaForm" onsubmit="saveMediaItem(event)">
+          <input type="hidden" id="mediaEditId" value="" />
+
+          <div class="form-group">
+            <label data-i18n="mediaTypeLabel">סוג התוכן</label>
+            <div class="media-type-tabs" id="mediaTypeTabs">
+              <button type="button" class="type-tab-btn active" data-type="image" onclick="selectMediaType('image')" data-i18n="mediaTypeImage">תמונה + מלל</button>
+              <button type="button" class="type-tab-btn" data-type="video" onclick="selectMediaType('video')" data-i18n="mediaTypeVideo">סרטון + מלל</button>
+              <button type="button" class="type-tab-btn" data-type="text" onclick="selectMediaType('text')" data-i18n="mediaTypeText">מלל / מאמר</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="mediaItemTitle" data-i18n="mediaTitleLabel">כותרת</label>
+            <input type="text" id="mediaItemTitle" required data-i18n-placeholder="mediaTitlePlaceholder" placeholder="לדוגמה: תרגיל נשימה להרגעת מערכת העצבים" />
+          </div>
+
+          <div class="form-group">
+            <label for="mediaItemTag" data-i18n="mediaTagLabel">תגית / קטגוריה</label>
+            <input type="text" id="mediaItemTag" data-i18n-placeholder="mediaTagPlaceholder" placeholder="לדוגמה: קליניקה, תרגול נשימה, השראה" />
+          </div>
+
+          <!-- Upload / URL Block (Hidden for Text-only articles) -->
+          <div id="mediaSourceGroup">
+            <div class="form-group">
+              <label data-i18n="mediaUploadLabel">העלאת קובץ מהמחשב (תמונה או סרטון)</label>
+              <div class="dropzone" id="mediaDropzone" onclick="document.getElementById('mediaFileInput').click()">
+                <div style="font-size:1.8rem; margin-bottom:6px;">📁</div>
+                <div style="font-weight:600; font-size:0.9rem; color:var(--primary-dark);" data-i18n="mediaUploadHint">גררו קובץ לכאן או לחצו לבחירה מהמחשב (תמונות JPG/PNG/WebP או סרטוני MP4/WebM)</div>
+                <input type="file" id="mediaFileInput" accept="image/*,video/*" style="display:none;" onchange="handleMediaFileSelect(this.files[0])" />
+                <div class="dropzone-preview" id="mediaUploadPreview"></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="mediaItemUrl" data-i18n="mediaUrlLabel">או הדביקו קישור ישיר (תמונה / YouTube / Vimeo / MP4)</label>
+              <input type="url" id="mediaItemUrl" data-i18n-placeholder="mediaUrlPlaceholder" placeholder="https://www.youtube.com/watch?v=... או קישור לתמונה" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="mediaItemBody" data-i18n="mediaBodyLabel">מלל / תיאור מפורט</label>
+            <textarea id="mediaItemBody" rows="4" required data-i18n-placeholder="mediaBodyPlaceholder" placeholder="כתבו כאן הסבר, סיפור, תובנה או הנחיות לתרגול..."></textarea>
+          </div>
+
+          <div style="display:flex; gap:10px;">
+            <button type="submit" class="btn-primary" style="flex:1;" data-i18n="mediaSaveBtn">שמירה ופרסום באתר</button>
+            <button type="button" class="btn-secondary" onclick="closeModal('mediaModal')" data-i18n="mediaCancelBtn">ביטול</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 3: Location & Directions Editor
+       ====================================================================== -->
+  <div class="modal-backdrop" id="locationModal" role="dialog" aria-modal="true" aria-labelledby="locModalTitleEl">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3 id="locModalTitleEl" data-i18n="locModalTitle">עריכת פרטי מיקום, מפה ודרכי הגעה</h3>
+        <button type="button" class="modal-close" onclick="closeModal('locationModal')" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="locationForm" onsubmit="saveLocationSettings(event)">
+          <div class="form-group">
+            <label for="editLocAddress" data-i18n="locAddressLabel">כתובת הקליניקה</label>
+            <input type="text" id="editLocAddress" required />
+          </div>
+          <div class="form-group">
+            <label for="editLocMapQuery" data-i18n="locMapQueryLabel">כתובת למפה / Waze (עברית או אנגלית)</label>
+            <input type="text" id="editLocMapQuery" required />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="editLocHours" data-i18n="locHoursLabel">שעות פעילות</label>
+              <input type="text" id="editLocHours" />
+            </div>
+            <div class="form-group">
+              <label for="editLocPhone" data-i18n="locPhoneLabel">טלפון / וואטסאפ</label>
+              <input type="text" id="editLocPhone" />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="editLocWhatsapp" data-i18n="locWhatsappIntlLabel">מספר WhatsApp (בינלאומי, למשל 972501234567)</label>
+              <input type="text" id="editLocWhatsapp" />
+            </div>
+            <div class="form-group">
+              <label for="editLocEmail" data-i18n="locEmailLabel">דוא"ל</label>
+              <input type="email" id="editLocEmail" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="editLocCar" data-i18n="locCardCarTitle">הגעה ברכב וחניה</label>
+            <textarea id="editLocCar" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="editLocTransit" data-i18n="locCardTransitTitle">תחבורה ציבורית</label>
+            <textarea id="editLocTransit" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="editLocAccess" data-i18n="locCardAccessTitle">נגישות והכוונה בכניסה</label>
+            <textarea id="editLocAccess" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="editLocOnline" data-i18n="locCardOnlineTitle">מפגשי אונליין מהבית</label>
+            <textarea id="editLocOnline" rows="2"></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;" data-i18n="locSaveBtn">שמירת פרטי מיקום</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 4: Lightbox Fullscreen Viewer
+       ====================================================================== -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true">
+    <div class="modal-window wide">
+      <div class="modal-header">
+        <h3 id="lightboxTitle"></h3>
+        <button type="button" class="modal-close" onclick="closeLightbox()" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="lightboxMediaSlot"></div>
+        <div style="display:flex; gap:10px; align-items:center; margin-bottom:12px;">
+          <span class="media-tag" id="lightboxTag"></span>
+          <span style="font-size:0.84rem; color:var(--muted);" id="lightboxDate"></span>
+        </div>
+        <p id="lightboxBody" style="white-space:pre-line; font-size:1.02rem; line-height:1.75; color:var(--text);"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Utility File Inputs -->
+  <input type="file" id="photoSwapInput" accept="image/*" style="display:none;" />
+  <input type="file" id="importBackupInput" accept="application/json" style="display:none;" />
+
+  <!-- ======================================================================
+       AI Virtual Assistant Widget
+       ====================================================================== -->
+  <button type="button" class="chat-toggle" onclick="toggleChat()">
+    <span aria-hidden="true">💬</span>
+    <span data-i18n="chatBtn">עוזר AI</span>
+  </button>
+
+  <div class="chat-box" id="chatBox">
+    <div class="chat-header">
+      <span data-i18n="chatHeader">עוזר וירטואלי</span>
+      <button type="button" class="chat-close" onclick="toggleChat()" aria-label="Close">×</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot" id="botWelcome" data-i18n="chatWelcome">שלום! במה אוכל לעזור? ניתן לשאול על אופי המפגשים, דרכי הגעה לקליניקה, משוב מטופלים או הצהרת הבריאות.</div>
+    </div>
+    <div class="quick-replies">
+      <button type="button" class="quick-btn" onclick="sendQuick('q1')" data-i18n="q1">איך מתנהל מפגש?</button>
+      <button type="button" class="quick-btn" onclick="sendQuick('q2')" data-i18n="q2">דרכי הגעה ומיקום</button>
+      <button type="button" class="quick-btn" onclick="sendQuick('q3')" data-i18n="q3">הצהרת בריאות</button>
+      <button type="button" class="quick-btn" onclick="sendQuick('q4')" data-i18n="q4">איך משאירים משוב?</button>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" data-i18n-placeholder="chatPlaceholder" placeholder="כתבו שאלה..." onkeypress="if(event.key==='Enter') sendChat()" />
+      <button type="button" onclick="sendChat()">→</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+
+  <!-- Application Scripts -->
+  <script src="js/i18n.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
